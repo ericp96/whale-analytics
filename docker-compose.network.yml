@@ -1,0 +1,127 @@
+version: '3'
+
+services:
+  reverse-proxy:
+    ports:
+      - "80:80"
+      - "443:443"
+    networks:
+      - aa_net
+  ui:
+    expose:
+      - "3000"
+    ports:
+      - 3000:3000
+    labels:
+      - "traefik.backend=ui"
+      - "traefik.frontend.rule=PathPrefix:/dist,/sockjs-node;Host:${SITE_DOMAIN},www.${SITE_DOMAIN}"
+      - "traefik.enable=true"
+      - "traefik.port=3000"
+    networks:
+      - aa_net
+  api:
+    expose:
+      - "3001"
+    # ports:
+    #   - "9229:9229"
+    labels:
+      - "traefik.backend=api"
+      - "traefik.frontend.rule=Host:${SITE_DOMAIN},api.${SITE_DOMAIN},www.${SITE_DOMAIN}"
+      - "traefik.enable=true"
+      - "traefik.port=3001"
+    links:
+      - query
+      - etcd
+      - db
+    networks:
+      - aa_net
+  sample:
+    expose:
+      - "3000"
+    labels:
+      - "traefik.backend=sample"
+      - "traefik.frontend.rule=Host:sample.${SITE_DOMAIN}"
+      - "traefik.enable=true"
+      - "traefik.port=3000"
+    networks:
+      - aa_net
+  instrument:
+    expose:
+      - "3000"
+    labels:
+      - "traefik.backend=instrument"
+      - "traefik.frontend.rule=Host:instrument.${SITE_DOMAIN}"
+      - "traefik.enable=true"
+      - "traefik.port=3000"
+    networks:
+      - aa_net
+  etcd:
+    expose: 
+      - "2379"
+      - "2380"
+    networks:
+      aa_net:
+        ipv4_address: 11.0.0.19
+  zetcd:
+    expose: 
+      - "2181"
+    networks:
+      aa_net:
+        ipv4_address: 11.0.0.20
+  kafka:
+    expose:
+      - "9094"
+      - "9093"
+      - "9092"
+    networks:
+      aa_net:
+        ipv4_address: 11.0.0.18
+  pub-sub:
+    networks:
+      - aa_net
+  instrument-server:
+    expose:
+      - "3000"
+    labels:
+      - "traefik.backend=instrument-server"
+      - "traefik.frontend.rule=Host:collector.${SITE_DOMAIN}"
+      - "traefik.enable=true"
+      - "traefik.port=3000"
+    networks:
+      - aa_net
+  db:
+    expose:
+      - "5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      aa_net:
+        ipv4_address: 11.0.0.21
+  pgadmin:
+    expose: 
+      - "80"
+    labels:
+      - "traefik.backend=pgadmin"
+      - "traefik.frontend.rule=Host:pg.${SITE_DOMAIN}"
+      - "traefik.enable=true"
+      - "traefik.port=80"
+    networks:
+      - aa_net
+  query:
+    expose: 
+      - "5000"
+    networks:
+      - aa_net
+  query-model:
+    expose: 
+      - "9000"
+    networks:
+      - aa_net
+
+networks:
+  aa_net:
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: 11.0.0.0/24

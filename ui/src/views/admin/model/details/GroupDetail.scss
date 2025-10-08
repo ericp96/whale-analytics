@@ -1,0 +1,54 @@
+@import "~sass/variables.scss";
+
+.groupDetailForm {
+    $min-width: 400px;
+    $width: 40vw;
+    
+    width: $width;
+    margin: 0 auto;
+
+    .row {
+        padding: 0 0 $base-padding 0;
+
+        .rowHeader {
+            display: block;
+            font-weight: 400;
+        }
+
+        .infoText {
+            width: $width;
+            min-width: $min-width;
+            display: inline-block;
+            margin: $base-padding / 2 0;
+            font-weight: 200;
+            font-size: 11px;
+            background: rgb(245, 245, 245);
+            padding: $base-padding / 3;
+        }
+
+        input[type="text"] {
+            padding: $base-padding / 4;
+            font-size: 14px;
+            min-width: $min-width;
+            width: $width;
+        }
+
+        .editorWrapper {
+            width: $width;
+            min-width: $min-width;
+        }
+    }
+
+    button {
+        padding: $base-padding / 2;
+        background: rgb(245, 245, 245);
+    }
+    
+    .saveButton {
+        margin-right: $base-padding;
+    }
+
+    // .deleteButton {
+    //     background: rgb(245, 245, 245);
+    // }
+}

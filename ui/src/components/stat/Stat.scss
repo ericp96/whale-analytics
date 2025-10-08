@@ -1,0 +1,24 @@
+@import "~sass/variables.scss";
+
+.statWrapper {
+    display: flex;
+    align-items: stretch;
+    border-radius: 2px;
+
+    background: rgba(20, 20, 20, 0.03);
+    box-shadow: 0 0 5px 5px rgba(205, 205, 205, 0.2);
+    border: 1px solid rgba(30, 30, 30, 0.1);
+
+    .dataWrapper {
+        background: $accent-color;
+        color: white;
+        font-weight: bold;
+        font-size: 24px;
+        padding: $base-padding * 2;
+    }
+
+    .textWrapper {
+        padding: $base-padding * 2;
+        align-self: center;
+    }
+}

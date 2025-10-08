@@ -1,0 +1,23 @@
+@import "~sass/variables.scss";
+
+.itemList {
+    ul {
+        padding-left: 0;
+        li {
+            display: flex;
+            flex-flow: row nowrap;
+            align-items: center;
+            list-style: none;
+
+            .itemDelete {
+                padding-left: $base-padding / 2;
+                cursor: pointer;
+            }
+        }
+    }
+
+    .addButton {
+        background: rgb(245, 245, 245);
+        padding: $base-padding / 2;
+    }
+}

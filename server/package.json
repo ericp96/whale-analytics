@@ -1,0 +1,25 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "description": "API server",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^0.18.0",
+    "body-parser": "^1.18.2",
+    "etcd3":"^0.2.11",
+    "express": "^4.16.2",
+    "express-session": "^1.15.6",
+    "express-session-etcd3": "^1.2.4",
+    "immutable": "^3.8.2",
+    "keycloak-connect": "^4.2.1",
+    "lodash.get": "^4.4.2",
+    "moment": "^2.22.2",
+    "pg": "^7.4.1",
+    "pg-query-parser": "^0.2.3"
+  }
+}

@@ -1,0 +1,19 @@
+@import "~sass/variables.scss";
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-flow: row nowrap;
+    padding: $base-padding $base-padding * 2;
+    box-shadow: 0 3px 12px 2px rgba(0, 0, 0, .04);
+    border-bottom: 1px solid $accent-color;
+    .logo {
+        flex: 0;
+        padding-right: $base-padding;
+    }
+}
+
+.pageWrapper {
+    padding: $base-padding;
+}

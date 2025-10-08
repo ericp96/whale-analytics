@@ -1,0 +1,129 @@
+version: '3'
+
+services:
+  reverse-proxy:
+    image: us.gcr.io/affable-enigma-188309/reverse-proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: --web --docker --docker.domain=docker.localhost --logLevel=INFO
+    links:
+      - api
+      - pgadmin
+  api:
+    image: us.gcr.io/affable-enigma-188309/api-server
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      NODE_ENV: "${NODE_ENV}"
+      AUTH_URL: "${AUTH_URL}"
+      UTC_OFFSET: "${UTC_OFFSET}"
+      SITE_DOMAIN: "${SITE_DOMAIN}"
+      UI_URL: "${CDN_URL}/static/ui.js"
+      ETCD_HOST: "etcd:2379"
+      PGHOST: db
+      PGDATABASE: "data"
+      PGUSER: "${POSTGRES_USER}"
+      PGPASSWORD: "${POSTRES_PASSWORD}"
+      SESSION_SECRET: "${NODE_SESSION_SECRET}"
+      KEYCLOAK_CLIENT: "${KEYCLOAK_CLIENT}"
+      KEYCLOAK_CLIENT_SECRET: "${KEYCLOAK_CLIENT_SECRET}"
+      KEYCLOAK_PUBLIC_KEY: "${KEYCLOAK_PUBLIC_KEY}"
+    links:
+      - query
+      - db
+  etcd:
+    image: quay.io/coreos/etcd
+    command:
+      - /usr/local/bin/etcd
+      - -name
+      - infra1
+      - -initial-advertise-peer-urls
+      - "http://11.0.0.19:2380"
+      - -initial-cluster
+      - "infra1=http://11.0.0.19:2380"
+      - -initial-cluster-state
+      - new
+      - -initial-cluster-token
+      - etcd-tasting-01
+      - -listen-client-urls
+      - "http://11.0.0.19:2379,http://localhost:2379"
+      - -listen-peer-urls
+      - "http://11.0.0.19:2380"
+      - -advertise-client-urls
+      - "http://11.0.0.19:2379"
+  zetcd:
+    image: quay.io/coreos/zetcd
+    command: "-zkaddr=11.0.0.20:2181 -endpoints=11.0.0.19:2379"
+    links:
+      - etcd
+  kafka:
+    image: wurstmeister/kafka
+    environment:
+      KAFKA_PORT: 9092
+      KAFKA_ZOOKEEPER_CONNECT: zetcd:2181
+      KAFKA_CREATE_TOPICS: "collector:1:1"
+      KAFKA_LOG_DIRS: "/tmp/kafka-logs"
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+      KAFKA_ADVERTISED_LISTENERS: INSIDE://:9092,OUTSIDE://kafka:9094
+      KAFKA_LISTENERS: INSIDE://:9092,OUTSIDE://:9094
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INSIDE:PLAINTEXT,OUTSIDE:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INSIDE
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - kafka:/tmp/kafka-logs
+    links:
+      - zetcd
+  pub-sub:
+    image: us.gcr.io/affable-enigma-188309/pub-sub
+    links:
+      - kafka
+      - db
+    environment:
+      KAFKA_ADVERTISED_HOST_NAME: kafka
+      KAFKA_ADVERTISED_PORT: 9092
+      NODE_ENV: "${NODE_ENV}"
+      PGHOST: db
+      PGDATABASE: "data"
+      PGUSER: "${POSTGRES_USER}"
+      PGPASSWORD: "${POSTRES_PASSWORD}"
+  instrument-server:
+    image: us.gcr.io/affable-enigma-188309/instrument-server
+    links:
+      - kafka
+    environment:
+      KAFKA_ADVERTISED_HOST_NAME: kafka
+      KAFKA_ADVERTISED_PORT: 9092
+      NODE_ENV: "${NODE_ENV}"
+  db:
+    image: us.gcr.io/affable-enigma-188309/db
+    environment:
+      POSTGRES_USER: "${POSTGRES_USER}"
+      POSTGRES_PASSWORD: "${POSTRES_PASSWORD}"
+      POSTGRES_DB: data
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  pgadmin:
+    image: dpage/pgadmin4
+    volumes:
+      - pgadmindata:/var/lib/pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: "${PGADMIN_EMAIL}"
+      PGADMIN_DEFAULT_PASSWORD: "${PGADMIN_PASSWORD}"
+    links:
+      - db
+  query:
+    image: us.gcr.io/affable-enigma-188309/nmt-query
+    environment:
+      SERVER: query-model:9000
+    links:
+      - query-model
+  query-model:
+    image: us.gcr.io/affable-enigma-188309/nmt-serve
+
+volumes:
+  pgdata:
+    driver: local
+  pgadmindata:
+    driver: local
+  kafka:
+    driver: local

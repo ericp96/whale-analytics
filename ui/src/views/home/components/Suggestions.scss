@@ -1,0 +1,47 @@
+@import "~sass/variables.scss";
+
+.wrapper {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    width: 100%;
+
+    .popularSearchLabel {
+        top: 130px;
+        left: $base-padding;
+        font-size: 12px;
+        position: absolute;
+        border-bottom: 1px solid;
+        white-space: nowrap;
+    }
+
+    .switchButton {
+        top: 130px - $base-padding / 2;
+        right: $base-padding;
+        font-size: 12px;
+        white-space: nowrap;
+        position: absolute;
+        border: 1px solid #eaeaea;
+        border-radius: 2px;
+        padding: $base-padding / 4;
+
+        cursor: pointer;
+
+        &:hover {
+            background: $accent-color;
+            border-color: white;
+            color: white;
+        }
+    }
+
+    .suggestion {
+        position: absolute;
+        padding: $base-padding;
+        transition: top ease 0.4s;
+        width: 35vw;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        white-space: nowrap;
+        cursor: pointer;
+    }
+}

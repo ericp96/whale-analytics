@@ -1,0 +1,17 @@
+{
+  "name": "pubsub",
+  "version": "1.0.0",
+  "description": "From Kafka to Google PubSub",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@google-cloud/pubsub": "^0.16.2",
+    "kafka-node": "^2.3.2",
+    "pg": "^7.4.1"
+  }
+}

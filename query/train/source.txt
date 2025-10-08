@@ -1,0 +1,67 @@
+what are my top errors?
+Top 404 error pages?
+Top pages over the last week?
+Where are my users coming from?
+Top Referrers.
+Clicked add to cart..
+Who clicked add to cart?
+Add to cart clicks..
+How many people clicked add to cart?
+What is my conversion rate for users having a 404 error?
+Conversion rate for 404 errors?
+Conversion rate?
+Conversion rate over the last week?
+What percent of visitors are converting?
+What percent of sessions convert?
+Are desktop users converting more than mobile users?
+Is mobile or desktop generating more revenue?
+Which product category has the highest conversion rate?
+Is the conversion rate going up or down?
+Which errors are impacting conversion the most?
+What is the average value of a sale?
+average conversion.
+How much revenue did the site generate last week?
+Is revenue trending up or down?
+What is my conversion rate for users who experienced this error?
+What is my conversion rate for users having this error?
+Which errors are impacting revenue the most?
+What are my top errors in terms of revenue impact?
+Which errors are impacting sales the most?
+What are the top errors for desktop users?
+How many users experienced this error?
+Users experienced error?
+Users experienced 404 Error?
+Are users coming back?
+Are errors trending up or down?
+Which pages have the most errors?
+What are the top errors on the login page?
+What are my top errors during checkout?
+Mobile.
+Desktop.
+Tablet.
+Android.
+OSX.
+Mac.
+iOS.
+iPhone.
+Windows.
+Google.
+Facebook.
+How many users found us on Facebook.
+Twitter.
+Bing.
+Social Media.
+How many users came to the site through social media.
+social media referrals.
+How many users came to the site through search.
+search referrals.
+direct traffic.
+How many users entered the site through search.
+How many users found the site through search.
+top landing page.
+top clicked element on landing page.
+404 Page.
+Revenue.
+Visitors.
+Users.
+Purchases.
